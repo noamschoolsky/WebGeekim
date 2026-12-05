@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>אלבום תמונות</title>
+    
+</head>
+<body>
+
+    <h2 align="center">אלבום האופנועים</h2>
+
+    <div align ="center">
+        <button id="prev" onclick="prevImage()" 
+                style="background: none; border: none; color: blue; text-decoration: underline; ">הקודם</button>
+        <span>|</span>
+        <button id="next" onclick="nextImage()" 
+                style="background: none; border: none; color: blue; text-decoration: underline;">הבא</button>
+    </div>
+
+    <br>
+    <div align ="center">
+        <img id="album" src="images/img1.jpg" alt="תמונה באלבום">
+    </div>
+    <script>
+                let count = 1;
+                const album = document.getElementById("album");
+
+                function updateAlbum() {
+                    album.src = "images/img" + count + ".jpg";
+                }
+
+                function nextImage() {
+                    if (count < 3) {
+                        count++;
+                        updateAlbum();
+                    }
+                    else {
+                        count = 1;
+                        updateAlbum();
+                    }
+                }
+
+                function prevImage() {
+                    if (count > 1) {
+                        count--;
+                        updateAlbum();
+                    }
+                    else {
+                        count = 3;
+                        updateAlbum();
+                    }
+                }
+    </script>
+
+</body>
+</html>
